@@ -21,6 +21,7 @@ export const profile = {
   focus: ["Web Development", "Databases", "AI / Data"],
   email: "samawit07@gmail.com",
   github: "https://github.com/monmon1123",
+  linkedin: "https://www.linkedin.com/in/samawit-theerakunchaikit-472421416/",
 };
 
 export const projects: Project[] = [

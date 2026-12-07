@@ -28,6 +28,9 @@ export function Hero() {
           <a href="#projects" className="btn btn-primary">
             See projects
           </a>
+          <ExternalLink href={profile.linkedin} className="btn">
+            LinkedIn
+          </ExternalLink>
           <ExternalLink href={profile.github} className="btn">
             GitHub
           </ExternalLink>

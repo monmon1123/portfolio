@@ -15,9 +15,12 @@ export function Contact() {
       >
         {profile.email}
       </a>
-      <p className="mt-6">
+      <p className="mt-6 flex flex-wrap gap-6">
+        <ExternalLink href={profile.linkedin} className="text-link">
+          LinkedIn
+        </ExternalLink>
         <ExternalLink href={profile.github} className="text-link">
-          github.com/monmon1123
+          {profile.github.replace("https://", "")}
         </ExternalLink>
       </p>
       <footer className="mt-24 text-sm text-ink-muted">

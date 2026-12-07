@@ -26,6 +26,7 @@ describe("portfolio data", () => {
   it("has the agreed contact details", () => {
     expect(profile.email).toBe("samawit07@gmail.com");
     expect(profile.github).toBe("https://github.com/monmon1123");
+    expect(profile.linkedin).toBe("https://www.linkedin.com/in/samawit-theerakunchaikit-472421416/");
   });
 });
 
