@@ -46,64 +46,41 @@ body {
   color: var(--color-ink-text);
 }
 
-/* Hero tiles: the word gets "solved" once on load */
-.tiles {
-  display: flex;
-  gap: clamp(0.25rem, 1vw, 0.5rem);
-}
-.tile {
+/* Hero 3D board */
+.board3d {
   position: relative;
-  width: clamp(2.5rem, 11vw, 5.25rem);
-  aspect-ratio: 1;
-  perspective: 600px;
+  width: 100%;
+  aspect-ratio: 7 / 3.9;
+  touch-action: pan-y;
 }
-.tile-face {
-  position: absolute;
-  inset: 0;
+.board-flat {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.5rem;
+  transform: perspective(900px) rotateY(-14deg) rotateX(8deg);
+}
+.board-row {
+  display: flex;
+  gap: 0.5rem;
+}
+.flat-tile {
   display: grid;
   place-items: center;
-  backface-visibility: hidden;
+  width: clamp(2.2rem, 10vw, 3.9rem);
+  aspect-ratio: 1;
   border-radius: 6px;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(1.4rem, 6vw, 3rem);
+  font-size: clamp(1.1rem, 4.5vw, 2rem);
   color: #fff;
-  animation-duration: 0.5s;
-  animation-fill-mode: both;
-  animation-timing-function: ease-in-out;
-  animation-delay: calc(0.35s + var(--i) * 0.16s);
 }
-.tile-front {
-  border: 2px solid var(--color-ink-line);
-  background: var(--color-ink-bg);
-  animation-name: flip-out;
-}
-.tile-back {
-  background: var(--color-tile-green);
-  animation-name: flip-in;
-}
-@keyframes flip-out {
-  from { transform: rotateX(0); }
-  to { transform: rotateX(-180deg); }
-}
-@keyframes flip-in {
-  from { transform: rotateX(180deg); }
-  to { transform: rotateX(0); }
-}
-/* one letter lands amber, then settles to green once the row is done */
-.tile:nth-child(3) .tile-back {
-  background: var(--color-tile-amber);
-  animation: flip-in 0.5s ease-in-out both calc(0.35s + 2 * 0.16s), settle 0.4s ease forwards 2.1s;
-}
-@keyframes settle {
-  to { background: var(--color-tile-green); }
-}
+.flat-green { background: var(--color-tile-green); }
+.flat-amber { background: var(--color-tile-amber); }
+.flat-grey { background: #3a4658; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .tile-face, .tile:nth-child(3) .tile-back { animation: none !important; }
-  .tile-front { display: none; }
-  .tile-back, .tile:nth-child(3) .tile-back { background: var(--color-tile-green); }
 }
 
 /* Controls */

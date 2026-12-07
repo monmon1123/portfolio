@@ -1,43 +1,40 @@
 import { profile } from "@/data/portfolio";
 import { ExternalLink } from "./ExternalLink";
-
-const WORD = "SAMAWIT";
+import { Board3DLazy } from "./Board3DLazy";
 
 export function Hero() {
   return (
-    <header className="pt-20 pb-16 sm:pt-28 sm:pb-24">
-      <h1 className="sr-only">{profile.name}</h1>
-      <div className="tiles" aria-hidden="true">
-        {WORD.split("").map((ch, i) => (
-          <span key={i} className="tile" style={{ ["--i" as string]: i }}>
-            <span className="tile-face tile-front" />
-            <span className="tile-face tile-back">{ch}</span>
-          </span>
-        ))}
+    <header className="grid items-center gap-10 pt-12 pb-16 sm:pt-20 sm:pb-24 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:gap-6">
+      <div className="lg:order-2">
+        <Board3DLazy />
       </div>
 
-      <p className="mt-8 font-display text-2xl sm:text-3xl text-ink-text">
-        Theerakunchaikit <span className="text-ink-muted">(Mon)</span>
-      </p>
-      <p className="mt-2 text-ink-muted">
-        {profile.role}, {profile.location}
-      </p>
+      <div className="lg:order-1">
+        <h1 className="font-display text-4xl sm:text-6xl font-bold leading-[1.02] text-ink-text">
+          Samawit
+          <br />
+          Theerakunchaikit
+        </h1>
+        <p className="mt-4 text-ink-muted">
+          {profile.role} in {profile.location}. Friends call me Mon.
+        </p>
 
-      <p className="mt-10 max-w-2xl font-display text-3xl sm:text-5xl leading-[1.1] text-ink-text">
-        {profile.headline}
-      </p>
-      <p className="mt-6 max-w-[62ch] text-lg leading-relaxed text-ink-soft">{profile.summary}</p>
+        <p className="mt-10 max-w-xl font-display text-2xl sm:text-4xl leading-[1.15] text-ink-text">
+          {profile.headline}
+        </p>
+        <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-ink-soft">{profile.summary}</p>
 
-      <div className="mt-10 flex flex-wrap gap-3">
-        <a href="#projects" className="btn btn-primary">
-          See projects
-        </a>
-        <ExternalLink href={profile.github} className="btn">
-          GitHub
-        </ExternalLink>
-        <a href={`mailto:${profile.email}`} className="btn">
-          Email me
-        </a>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <a href="#projects" className="btn btn-primary">
+            See projects
+          </a>
+          <ExternalLink href={profile.github} className="btn">
+            GitHub
+          </ExternalLink>
+          <a href={`mailto:${profile.email}`} className="btn">
+            Email me
+          </a>
+        </div>
       </div>
     </header>
   );
