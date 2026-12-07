@@ -13,7 +13,7 @@ export type Project = {
 export const profile = {
   name: "Samawit Theerakunchaikit",
   nickname: "Mon",
-  role: "Computer Science Student · CSI Track",
+  role: "Computer Science student (CSI track)",
   location: "Bangkok, Thailand",
   headline: "I build web apps, data pipelines and AI-powered tools.",
   summary:
