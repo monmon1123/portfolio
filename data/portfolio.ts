@@ -17,7 +17,7 @@ export const profile = {
   location: "Bangkok, Thailand",
   headline: "I build web apps, data pipelines and AI-powered tools.",
   summary:
-    "Computer Science student with hands-on experience in full-stack web development and databases. I like shipping things people actually use — from a daily word game with a live leaderboard to RAG chatbots, ML price models and Discord bots running 24/7.",
+    "Computer Science student with hands-on experience in full-stack web development and databases. I like shipping things people actually use — from a daily word game with a live leaderboard to RAG chatbots, ML price models and a Discord bot running 24/7.",
   focus: ["Web Development", "Databases", "AI / Data"],
   email: "samawit07@gmail.com",
   github: "https://github.com/monmon1123",
@@ -47,7 +47,7 @@ export const projects: Project[] = [
     tagline: "Price prediction and market dashboards for used cars",
     description:
       "Trained a Linear Regression model to predict used-car prices from Kaggle datasets, scraped Thai listings (Honda, Toyota) from Carsome, and built descriptive dashboards by car type and fuel across Thai, Indian and US data.",
-    stack: ["Python", "scikit-learn", "Pandas", "Web scraping", "Apache Superset"],
+    stack: ["Python", "scikit-learn", "Pandas", "Web scraping", "Dashboards"],
     featured: true,
   },
   {
@@ -80,9 +80,10 @@ export const projects: Project[] = [
     title: "Car Damage Detection",
     tagline: "Detects scratches and dents from images",
     description:
-      "Object-detection model trained on a custom Roboflow dataset built from video frames, aimed at estimating repair cost per damage.",
+      "Building an object-detection model on a custom Roboflow dataset made from video frames, with the goal of estimating repair cost per damage.",
     stack: ["Computer Vision", "Roboflow"],
     featured: false,
+    status: "In progress",
   },
   {
     title: "LINE Meeting Summary Bot",
@@ -112,8 +113,8 @@ export const skills: { group: string; items: string[] }[] = [
   { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "SQL", "Solidity"] },
   { group: "Frontend", items: ["React", "Next.js", "Tailwind CSS", "Vite"] },
   { group: "Backend", items: ["FastAPI", "Node.js", "Express", "Auth.js", "REST APIs"] },
-  { group: "Data & Databases", items: ["PostgreSQL (Neon)", "Prisma", "Pandas", "Apache Superset", "Data cleansing"] },
-  { group: "AI / ML", items: ["RAG", "LLM APIs (Groq)", "Linear Regression", "Computer Vision", "OCR"] },
+  { group: "Data & Databases", items: ["PostgreSQL (Neon)", "Prisma", "Pandas", "Data visualization"] },
+  { group: "AI / ML", items: ["RAG", "LLM APIs (Groq)", "Linear Regression", "Computer Vision"] },
   { group: "Tools & Deploy", items: ["Git & GitHub", "Vercel", "Railway", "Hardhat", "Linux"] },
 ];
 
@@ -121,8 +122,8 @@ export const experience = [
   {
     role: "Data Analysis Intern (Co-op)",
     company: "Comets Intertrade Co., Ltd.",
-    period: "Jan 2027 – May 2027",
-    summary: "Cosmetics & skincare OEM manufacturer — Paperless project.",
+    period: "Jan – May 2027 (upcoming)",
+    summary: "Cosmetics and skincare OEM manufacturer. Planned scope for the Paperless project:",
     points: [
       "OCR pipeline to read company documents and link related documents by rule-based matching",
       "Data profiling and data cleansing",

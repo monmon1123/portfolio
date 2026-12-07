@@ -9,6 +9,8 @@
   --color-ink-muted: #95a3b3;
   --color-tile-green: #4e9b6b;
   --color-tile-amber: #d1a23b;
+  --color-btn: #367350;
+  --color-btn-hover: #2c5f42;
   --font-display: "Bricolage Grotesque Variable", "Segoe UI", sans-serif;
   --font-sans: "Source Sans 3", "Segoe UI", sans-serif;
 }
@@ -119,13 +121,13 @@ body {
   border-color: var(--color-ink-muted);
 }
 .btn-primary {
-  background: var(--color-tile-green);
-  border-color: var(--color-tile-green);
+  background: var(--color-btn);
+  border-color: var(--color-btn);
   color: #fff;
 }
 .btn-primary:hover {
-  background: #458c60;
-  border-color: #458c60;
+  background: var(--color-btn-hover);
+  border-color: var(--color-btn-hover);
 }
 .text-link {
   color: var(--color-ink-text);

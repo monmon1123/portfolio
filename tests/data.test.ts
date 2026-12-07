@@ -28,3 +28,20 @@ describe("portfolio data", () => {
     expect(profile.github).toBe("https://github.com/monmon1123");
   });
 });
+
+describe("accuracy fixes from final review", () => {
+  it("marks the co-op as upcoming planned scope", () => {
+    expect(experience[0].period).toMatch(/upcoming/i);
+    expect(experience[0].summary).toMatch(/planned scope/i);
+  });
+  it("does not claim OCR as a skill yet", () => {
+    expect(skills.flatMap((s) => s.items)).not.toContain("OCR");
+  });
+  it("does not overclaim unfinished work", () => {
+    expect(profile.summary).not.toMatch(/discord bots/i);
+    const text = JSON.stringify(projects);
+    expect(text).not.toMatch(/superset/i);
+    const car = projects.find((p) => p.title === "Car Damage Detection")!;
+    expect(car.status).toBe("In progress");
+  });
+});
